@@ -71,7 +71,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...FESTIVALS.map((festival) => ({
       url: `${SITE.url}/festivals/${festival.slug}`,
-      lastModified: festival.lastVerified ? new Date(festival.lastVerified) : new Date(),
+      // Bare ISO dates sort as strings, so the later of the two wins.
+      lastModified: new Date(
+        [festival.lastVerified, festival.updated ?? ""].sort()[1] || Date.now(),
+      ),
       changeFrequency: "monthly" as const,
       priority: 0.6,
       images: festival.image?.startsWith("https://rts.fm/") ? [festival.image] : [],

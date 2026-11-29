@@ -59,6 +59,9 @@ export type Festival = {
   // against the festival's own pages. Shown on the page, and the basis for
   // the sitemap lastmod, so only bump it after a real re-check.
   lastVerified: string;
+  // Bare "YYYY-MM-DD" of the last page edit that was not a fact re-check
+  // (links, added answers). Only feeds the sitemap lastmod; never shown.
+  updated?: string;
   // Slugs of RTS.FM artist pages with a sourced appearance at this festival
   // (past edition or announced); never filled from memory.
   artists?: string[];
@@ -193,6 +196,7 @@ export const FESTIVALS: Festival[] = [
     venue: "Tunisee",
     venueAddress: "Seestraße 30, 79108 Freiburg im Breisgau",
     lastVerified: "2026-10-19",
+    updated: "2026-11-29",
     artists: ["sven-vath", "nina-kraviz", "joseph-capriati", "marco-carola", "luciano", "charlotte-de-witte", "jeff-mills", "amelie-lens"],
   },
   {
@@ -429,6 +433,7 @@ export const FESTIVALS: Festival[] = [
     venue: "The Garden Resort",
     venueAddress: "Petrića Glava 34, 22240 Tisno",
     lastVerified: "2026-11-13",
+    updated: "2026-11-29",
     artists: ["theo-parrish", "motor-city-drum-ensemble", "jeff-mills", "nina-kraviz"],
   },
   {
@@ -469,13 +474,13 @@ export const FESTIVALS: Festival[] = [
     description:
       "A Craig Richards-curated festival of extended DJ sets and hidden stages in the grounds of Houghton Hall, Norfolk, running since 2017 and selling out quickly in recent years.",
     metaDescription:
-      "Houghton 2027 runs 5-8 August at Houghton Hall, Norfolk: Craig Richards' festival of extended DJ sets. Dates, tickets, travel and history.",
+      "Houghton 2027 is 5-8 August in Norfolk. The November ticket sale has ended and newcomer tickets arrive 4 June 2027. Tickets, travel and history.",
     image: "https://rts.fm/images/commons/houghton-festival-houghton-hall-west-front.jpg",
     imageAlt: "The west front of Houghton Hall, the Palladian country house in Norfolk whose grounds host Houghton Festival.",
     imageCredit: "Photo by Elliott Brown, CC BY 2.0, via Wikimedia Commons.",
     venue: "Houghton Hall",
     venueAddress: "Houghton Hall, King's Lynn, Norfolk PE31 6UE",
-    lastVerified: "2026-10-19",
+    lastVerified: "2026-11-29",
     artists: ["move-d", "donato-dozzy", "batu", "daniel-bell"],
   },
   {
@@ -575,6 +580,7 @@ export const FESTIVALS: Festival[] = [
     venue: "Multiple venues in The Hague city centre, including the Koninklijke Schouwburg and PAARD",
     venueAddress: "Korte Voorhout 3, 2511 CW The Hague",
     lastVerified: "2026-11-16",
+    updated: "2026-11-29",
     artists: ["nina-kraviz", "jeff-mills", "spekki-webu"],
   },
   {
