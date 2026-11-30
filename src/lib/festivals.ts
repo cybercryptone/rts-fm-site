@@ -580,7 +580,7 @@ export const FESTIVALS: Festival[] = [
     venue: "Multiple venues in The Hague city centre, including the Koninklijke Schouwburg and PAARD",
     venueAddress: "Korte Voorhout 3, 2511 CW The Hague",
     lastVerified: "2026-11-16",
-    updated: "2026-11-29",
+    updated: "2026-11-30",
     artists: ["nina-kraviz", "jeff-mills", "spekki-webu"],
   },
   {

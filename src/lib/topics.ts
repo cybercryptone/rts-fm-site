@@ -37,6 +37,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "europe-club-closures-tracker",
     posts: [
+      "club-policy-northern-ireland-saarbrucken-new-york",
       "uk-nightclub-closures-licensing-reform",
       "england-night-time-licensing-home-office-data-2026",
       "where-nightclubs-go-uk-planning-applications-2026",
@@ -111,6 +112,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "independent-labels-market-share-2026",
     posts: [
+      "discotica-latin-american-electronic-music-library",
       "independent-label-survival-study",
       "sven-vath-roman-flugel-time-warp-records-rings-of-light",
       "drumcode-records-history-adam-beyer",
@@ -208,6 +210,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "clubbing-in-spain-city-guide-2026",
     posts: [
+      "ibiza-most-played-tracks-2026",
       "best-amsterdam-clubs-2026-guide",
       "best-london-clubs-2026-guide",
       "detroit-techno-guide-2026-clubs-labels-history",
@@ -307,6 +310,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "juan-atkins-dies-detroit-techno-pioneer",
     posts: [
+      "daft-punk-lost-1997-mix-restored",
       "remembering-harvey-mckay",
       "boris-brejcha-retirement-2028-joker-career-story",
       "jean-michel-jarre-oxygene-50-years-ade",
