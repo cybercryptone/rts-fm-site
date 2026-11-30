@@ -187,6 +187,7 @@ export const TOPICS: Topic[] = [
       "dj-fees-underground-promoters-squeeze-2026",
       "brexit-touring-uk-dj-eu-festivals-2026",
       "boiler-room-kkr-boycott",
+      "top-10-electronic-music-live-broadcast-platforms",
       "ticketmaster-live-nation-doj-verdict",
       "resident-advisor-25th-anniversary",
       "electronic-music-fastest-growing-genre-us",
