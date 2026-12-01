@@ -643,7 +643,7 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by AnaMargaridaFrazão, CC BY-SA 4.0, via Wikimedia Commons.",
     venue: "Barragem das Nascentes",
     venueAddress: "Barragem das Nascentes, Crato, Portalegre District, Alentejo, Portugal (rural lakeside site; no street address published)",
-    lastVerified: "2026-10-10",
+    lastVerified: "2026-12-01",
     artists: ["kalabrese", "theo-parrish"],
   },
   {
