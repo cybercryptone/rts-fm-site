@@ -27,7 +27,7 @@ export default function RadioSection({ aboutLink = false }: { aboutLink?: boolea
             </Link>
           ) : (
             <span className="hidden font-mono text-xs uppercase tracking-[0.18em] text-fg-dim sm:block">
-              01 / on air
+              01 / now playing
             </span>
           )}
         </div>

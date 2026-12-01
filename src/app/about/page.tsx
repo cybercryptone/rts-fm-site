@@ -76,12 +76,12 @@ export default function AboutPage() {
 
           <p className="mt-8 text-sm leading-relaxed text-fg-dim sm:text-base">
             {SITE.name} launched in {SITE.founded} as one of the first internet radio
-            projects built around live audio-visual broadcasting: DJ sets streamed
-            straight out of underground studios rather than pre-recorded shows.
+            projects built around live audio-visual sessions: DJ sets played and
+            recorded live in underground studios, then published online.
             Invite-only and non-commercial from day one, it grew into a community of
             artists, listeners and studios spanning multiple cities, plus a record
-            label pressing music from the people playing on air. No outside
-            investment, no ad sales, no sponsor logos on the stream.{" "}
+            label pressing music from the people playing in our studios. No outside
+            investment, no ad sales, no sponsor logos on the site.{" "}
             <Link href="/radio" className="text-fg underline decoration-line underline-offset-4 hover:text-accent">
               How the radio works
             </Link>
@@ -98,7 +98,7 @@ export default function AboutPage() {
             What We Cover
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-fg-dim sm:text-base">
-            Alongside the live stream and label catalog, RTS.FM publishes an editorial
+            Alongside the archive channel and label catalog, RTS.FM publishes an editorial
             blog covering underground electronic music culture: club and festival
             news, label stories, artist profiles, and the industry stories that
             actually affect people who make and play this music. Every article is

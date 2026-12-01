@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     question: "What is RTS.FM?",
-    answer: `${SITE.name} is an independent, invite-only and non-commercial internet radio and record label that has been running since ${SITE.founded}. It started as live audio-visual DJ broadcasting from underground studios and now combines an archive of recorded sets, an on-demand player and a label catalogue on Bandcamp.`,
+    answer: `${SITE.name} is an independent, invite-only and non-commercial internet radio and record label that has been running since ${SITE.founded}. It started as live audio-visual DJ sessions recorded in underground studios and now combines an archive of recorded sets, an on-demand player and a label catalogue on Bandcamp.`,
   },
   {
     question: "How do I listen to RTS.FM online?",
@@ -42,7 +42,7 @@ const FAQ = [
   },
   {
     question: "Is RTS.FM a live stream?",
-    answer: `The channel on this site runs as a shared loop of archive recordings, so every visitor sees the same position at the same moment, like a broadcast channel. The latest sets are available on demand. Announcements go out through the Telegram channel and Instagram.`,
+    answer: `No, not in real time. RTS.FM shows are recorded live in the studio and then uploaded to social networks. The channel on this site runs as a shared loop of archive recordings, so every visitor sees the same position at the same moment, like a broadcast channel. The latest sets are available on demand. Announcements go out through the Telegram channel and Instagram.`,
   },
   {
     question: "Is RTS.FM the same as RTS, the Swiss or Serbian broadcaster?",
@@ -53,8 +53,8 @@ const FAQ = [
     answer: `Tech house, minimal house, minimal techno and electronica, with no genre gatekeeping beyond that.`,
   },
   {
-    question: "Where has RTS.FM broadcast from?",
-    answer: `RTS.FM has broadcast sets from studios in ${CITIES.join(", ")}, according to the YouTube archive.`,
+    question: "Where has RTS.FM recorded sets?",
+    answer: `RTS.FM has recorded sets in studios in ${CITIES.join(", ")}, according to the YouTube archive.`,
   },
   {
     question: "Does RTS.FM have a record label?",
@@ -99,7 +99,7 @@ export default function RadioPage() {
             <p className="mt-8 text-sm leading-relaxed text-fg-dim sm:text-base">
               {SITE.name} is an independent internet radio and record label that has been
               running since {SITE.founded}. It started as one of the first projects built
-              around live audio-visual DJ sets streamed from underground studios, and it
+              around live audio-visual DJ sets recorded in underground studios, and it
               has stayed invite-only and non-commercial. The archive holds about 3,800
               recorded sets from studios in {CITIES.slice(0, -1).join(", ")} and{" "}
               {CITIES[CITIES.length - 1]}.

@@ -238,7 +238,7 @@ export default function VideoChannel({
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-2.5">
         <span className="flex items-center gap-1.5 rounded-full bg-black/60 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur-sm">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-          on air
+          now playing
         </span>
         <div className="group/vol flex items-center gap-1.5">
           <div className="flex w-0 items-center overflow-hidden opacity-0 transition-all duration-200 group-hover/vol:w-14 group-hover/vol:opacity-100 group-focus-within/vol:w-14 group-focus-within/vol:opacity-100">

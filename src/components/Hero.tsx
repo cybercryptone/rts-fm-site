@@ -111,8 +111,8 @@ export default function Hero() {
             {SITE.tagline}
           </p>
           <p className="text-sm leading-relaxed text-fg sm:text-base">
-            Independent internet radio and record label broadcasting live
-            audio-visual DJ sets from underground studios around the world
+            Independent internet radio and record label publishing audio-visual
+            DJ sets recorded live in underground studios around the world
             since {SITE.founded} — invite-only, non-commercial, artist-run.
           </p>
         </div>
@@ -144,7 +144,7 @@ export default function Hero() {
         style={{ paddingBottom: "calc(64px + env(safe-area-inset-bottom))" }}
       >
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">
-          live from studios worldwide
+          recorded live in studios worldwide
         </span>
         <a
           href="#radio"

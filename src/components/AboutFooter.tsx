@@ -13,11 +13,11 @@ export default function AboutFooter() {
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-fg-dim sm:text-base">
               Launched in {SITE.founded}, {SITE.name} was one of
               the first internet radio projects built around live
-              audio-visual broadcasting — DJ sets streamed straight out of
-              underground studios rather than pre-recorded shows. Invite-only
+              audio-visual sessions: DJ sets played and recorded live in
+              underground studios, then published online. Invite-only
               and non-commercial from day one, it grew into a community of
               artists, listeners and studios spanning multiple cities, plus
-              a record label pressing music from the people playing on air.
+              a record label pressing music from the people playing in our studios.
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-fg-dim sm:text-base">
               Tech house, minimal house, minimal techno, electronica — no

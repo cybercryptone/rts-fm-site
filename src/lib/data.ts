@@ -2,7 +2,7 @@ export const SITE = {
   name: "RTS.FM",
   tagline: "Online Underground Radio",
   description:
-    "RTS.FM is an independent internet radio and record label broadcasting live DJ sets since 2006: tech house, minimal house, minimal techno, electronica.",
+    "RTS.FM is an independent internet radio and record label publishing DJ sets recorded live in studios since 2006: tech house, minimal house, minimal techno, electronica.",
   founded: 2006,
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://rts-fm-site.onrender.com",
 };
@@ -19,14 +19,14 @@ export const APPLE_PODCASTS_URL =
 // figure is computed at build time (rebuilt on every deploy), same as the
 // rest of the site's date-dependent content.
 export const STATS = [
-  `${new Date().getFullYear() - SITE.founded} Years Broadcasting`,
+  `${new Date().getFullYear() - SITE.founded} Years Online`,
   "3.8K Sets Archived",
   "10,640,365 Views",
   "30+ Studios Worldwide",
   "38K Followers",
 ];
 
-// Cities RTS.FM has broadcast live sets from, verified via the YouTube
+// Cities RTS.FM has recorded live sets in, verified via the YouTube
 // channel archive (@rts_fm). Montreal, Toronto and Buenos Aires stand in
 // for Wikipedia's country-level "Canada and Argentina" studio-expansion
 // mentions, kept city-level for consistency with the rest of the list.

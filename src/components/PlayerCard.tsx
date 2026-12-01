@@ -162,7 +162,7 @@ export default function PlayerCard() {
         rel="noopener noreferrer"
         className="mt-8 inline-flex w-fit items-center gap-2 self-center rounded-full border border-white/15 px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-white transition-colors hover:border-accent hover:text-accent"
       >
-        get live broadcast alerts →
+        get new set alerts →
       </a>
     </div>
   );
