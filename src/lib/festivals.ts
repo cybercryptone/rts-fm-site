@@ -98,7 +98,7 @@ export const FESTIVALS: Festival[] = [
     ticketStatus: "open",
     venue: "Berghain (one of many Berlin venues; CTM has no single home venue)",
     venueAddress: "Am Wriezener Bahnhof, 10243 Berlin",
-    lastVerified: "2026-10-19",
+    lastVerified: "2026-12-02",
     artists: ["spekki-webu"],
   },
   {
@@ -143,7 +143,7 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by Radosław Drożdżewski, CC BY-SA 4.0, via Wikimedia Commons.",
     venue: "Maimarkthalle",
     venueAddress: "Xaver-Fuhr-Straße 101, 68163 Mannheim",
-    lastVerified: "2026-11-13",
+    lastVerified: "2026-12-02",
     artists: ["amelie-lens", "charlotte-de-witte", "chris-stussy", "joseph-capriati", "marco-carola", "nina-kraviz", "sara-landry", "sven-vath", "jeff-mills", "luciano", "nastia", "marek-hemmann", "steve-rachmad"],
   },
   {
@@ -185,7 +185,7 @@ export const FESTIVALS: Festival[] = [
     genres: ["house", "techno"],
     website: "https://www.seayou-festival.de",
     ticketUrl: "https://shop.seayou-festival.de/festivaltickets?language=en_EN",
-    ticketPrice: 179.99,
+    ticketPrice: 174.99,
     ticketPriceCurrency: "EUR",
     description:
       "A house and techno festival built around swimming and dancing at a lake outside Freiburg, six stages over a July weekend.",
@@ -195,8 +195,8 @@ export const FESTIVALS: Festival[] = [
     ticketStatus: "open",
     venue: "Tunisee",
     venueAddress: "Seestraße 30, 79108 Freiburg im Breisgau",
-    lastVerified: "2026-10-19",
-    updated: "2026-11-29",
+    lastVerified: "2026-12-02",
+    updated: "2026-12-02",
     artists: ["sven-vath", "nina-kraviz", "joseph-capriati", "marco-carola", "luciano", "charlotte-de-witte", "jeff-mills", "amelie-lens"],
   },
   {
@@ -211,7 +211,7 @@ export const FESTIVALS: Festival[] = [
     dateStatus: "confirmed",
     genres: ["techno", "house"],
     website: "https://www.kappafuturfestival.it",
-    ticketUrl: "https://www.kappafuturfestival.it/en/tickets",
+    ticketUrl: "https://www.kappafuturfestival.it/events/kappa-futurfestival-2027-b39b/tickets",
     ticketStatus: "open",
     description:
       "A three-day techno and house festival in Turin's Parco Dora, built around a former steel plant, regularly among Europe's earliest sellouts.",
@@ -221,6 +221,7 @@ export const FESTIVALS: Festival[] = [
     venue: "Parco Dora (Vitali area)",
     venueAddress: "Corso Mortara, 10149 Torino",
     lastVerified: "2026-11-24",
+    updated: "2026-12-02",
     artists: ["amelie-lens", "anyma", "batu", "charlotte-de-witte", "chris-stussy", "donato-dozzy", "jeff-mills", "joseph-capriati", "luciano", "marco-carola", "motor-city-drum-ensemble", "nastia", "nina-kraviz", "sara-landry", "sven-vath", "surgeon", "ben-klock", "marcel-dettmann", "carl-craig", "floating-points", "four-tet", "maceo-plex", "richie-hawtin", "seth-troxler"],
   },
   {
@@ -282,9 +283,9 @@ export const FESTIVALS: Festival[] = [
     country: "Netherlands",
     lat: 52.3676,
     lon: 4.9041,
-    startDate: "2027-07-30",
+    startDate: "2027-07-28",
     endDate: "2027-08-01",
-    dateStatus: "estimated",
+    dateStatus: "confirmed",
     genres: ["techno", "house", "disco"],
     website: "https://dekmantelfestival.com",
     ticketUrl: "https://tickets.dekmantelfestival.com/7f76d13927a5443ca54ccd3c143f3a3b/",
@@ -295,7 +296,7 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by Shirley de Jong, CC BY-SA 3.0, via Wikimedia Commons.",
     venue: "Amsterdamse Bos",
     venueAddress: "Nieuwe Meerlaan 1, 1187 NW Amstelveen",
-    lastVerified: "2026-10-10",
+    lastVerified: "2026-12-04",
     artists: ["jeff-mills", "surgeon", "theo-parrish", "motor-city-drum-ensemble", "move-d", "donato-dozzy", "nina-kraviz", "batu", "spekki-webu"],
   },
   {
@@ -579,8 +580,8 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by PersianDutchNetwork, CC BY-SA 4.0, via Wikimedia Commons.",
     venue: "Multiple venues in The Hague city centre, including the Koninklijke Schouwburg and PAARD",
     venueAddress: "Korte Voorhout 3, 2511 CW The Hague",
-    lastVerified: "2026-11-16",
-    updated: "2026-11-30",
+    lastVerified: "2026-12-02",
+    updated: "2026-12-02",
     artists: ["nina-kraviz", "jeff-mills", "spekki-webu"],
   },
   {
@@ -682,6 +683,10 @@ export const FESTIVALS: Festival[] = [
     dateStatus: "confirmed",
     genres: ["house", "disco", "balearic", "electronic"],
     website: "https://www.loveinternationalfestival.com",
+    ticketUrl: "https://tickets.loveinternationalfestival.com/events/96690/love-international-2027/",
+    ticketStatus: "open",
+    ticketPrice: 235,
+    ticketPriceCurrency: "GBP",
     description:
       "Seven-day festival at The Garden Resort in Tisno on Croatia's Dalmatian coast, run since 2016 as the continuation of the original Garden Festival, with boat parties and late nights at Barbarella's.",
     image: "https://rts.fm/images/commons/tisno-waterfront-promenade.jpg",
@@ -689,7 +694,7 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by Silverije, CC BY-SA 4.0, via Wikimedia Commons.",
     venue: "The Garden Resort",
     venueAddress: "Ul. Petrića Glava 34, 22240 Tisno",
-    lastVerified: "2026-10-19",
+    lastVerified: "2026-12-02",
     artists: ["dixon", "ben-ufo", "floating-points"],
   },
   {
@@ -748,7 +753,7 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by Julian Herzog, CC BY 4.0, via Wikimedia Commons.",
     venue: "Carreglwyd Estate",
     venueAddress: "Carreglwyd, Llanfaethlu, Holyhead, Anglesey LL65 4NY",
-    lastVerified: "2026-11-16",
+    lastVerified: "2026-12-02",
     artists: ["move-d", "ben-ufo", "motor-city-drum-ensemble"],
   },
 ];
