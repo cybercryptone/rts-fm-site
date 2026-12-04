@@ -125,7 +125,7 @@
   },
   "donato-dozzy": {
     "dateCreated": "2026-09-11T11:36:37+03:00",
-    "dateModified": "2026-11-05T12:00:00+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "dubfire": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
@@ -253,7 +253,7 @@
   },
   "maceo-plex": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
-    "dateModified": "2026-10-19T08:17:03+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "marcel-dettmann": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
@@ -293,7 +293,7 @@
   },
   "nemec": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
-    "dateModified": "2026-10-19T08:17:03+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "nicolas-barnes": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
@@ -381,7 +381,7 @@
   },
   "sergey-sanches": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
-    "dateModified": "2026-10-19T08:17:03+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "seth-troxler": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
@@ -425,7 +425,7 @@
   },
   "surgeon": {
     "dateCreated": "2026-10-09T20:35:33+00:00",
-    "dateModified": "2026-10-09T20:35:33+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "sven-marquardt": {
     "dateCreated": "2026-11-03T02:01:59+03:00",
@@ -485,7 +485,7 @@
   },
   "victor-polo": {
     "dateCreated": "2026-10-19T08:17:03+00:00",
-    "dateModified": "2026-10-19T08:17:03+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "vince-watson": {
     "dateCreated": "2026-10-09T20:35:33+00:00",
@@ -529,7 +529,7 @@
   },
   "enrico-sangiuliano": {
     "dateCreated": "2026-11-17T12:00:00+00:00",
-    "dateModified": "2026-11-17T12:00:00+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "pan-pot": {
     "dateCreated": "2026-11-17T12:00:00+00:00",
@@ -565,7 +565,7 @@
   },
   "sam": {
     "dateCreated": "2026-11-24T12:00:00+00:00",
-    "dateModified": "2026-11-24T12:00:00+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "e-lina": {
     "dateCreated": "2026-11-24T12:00:00+00:00",
@@ -705,7 +705,7 @@
   },
   "flo-masse": {
     "dateCreated": "2026-11-24T12:00:00+00:00",
-    "dateModified": "2026-11-24T12:00:00+00:00"
+    "dateModified": "2026-12-04T12:00:00+00:00"
   },
   "nacho-bolognani": {
     "dateCreated": "2026-11-24T12:00:00+00:00",
@@ -774,5 +774,17 @@
   "admo": {
     "dateCreated": "2026-11-24T12:00:00+00:00",
     "dateModified": "2026-11-24T12:00:00+00:00"
+  },
+  "oscar-mulero": {
+    "dateCreated": "2026-12-04T12:00:00+00:00",
+    "dateModified": "2026-12-04T12:00:00+00:00"
+  },
+  "psyk": {
+    "dateCreated": "2026-12-04T12:00:00+00:00",
+    "dateModified": "2026-12-04T12:00:00+00:00"
+  },
+  "svreca": {
+    "dateCreated": "2026-12-04T12:00:00+00:00",
+    "dateModified": "2026-12-04T12:00:00+00:00"
   }
 }

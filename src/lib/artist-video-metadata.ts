@@ -312,6 +312,13 @@ export const ARTIST_VIDEO_META: Record<string, BlogVideoMeta> = {
     duration: "PT1H3M25S",
     thumbnailUrl: "https://i.ytimg.com/vi/qUnenzYznO8/hqdefault.jpg",
   },
+  "NDLj5GOlcM0": {
+    description:
+      "S.A.M. aka Samuel André Madsen plays a set from the MTM record shop in Ibiza, RTS.FM, 11 August 2018.",
+    uploadDate: "2018-09-06T11:15:40Z",
+    duration: "PT1H26M42S",
+    thumbnailUrl: "https://i.ytimg.com/vi/NDLj5GOlcM0/maxresdefault.jpg",
+  },
   "B1ZQ_u35aTo": {
     description: "Nemec, RTS.FM Alicante, Spain, 11 September 2025. Archive set from the RTS.FM YouTube channel.",
     uploadDate: "2025-09-11T18:00:06Z",

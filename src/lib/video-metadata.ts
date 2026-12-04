@@ -563,4 +563,39 @@ export const BLOG_VIDEO_META: Record<string, BlogVideoMeta> = {
     duration: "PT1H7M7S",
     thumbnailUrl: "https://i.ytimg.com/vi/tnpTY-IvYVE/maxresdefault.jpg",
   },
+  "ta_XZxNnt3s": {
+    description:
+      "2Vilas, RTS.FM Travel: Ibiza, 4 February 2017. Set from the RTS.FM YouTube channel.",
+    uploadDate: "2017-02-06T11:46:39Z",
+    duration: "PT1H8M39S",
+    thumbnailUrl: "https://i.ytimg.com/vi/ta_XZxNnt3s/maxresdefault.jpg",
+  },
+  "JW6NWVV5DRA": {
+    description:
+      "Plusculaar, RTS.FM Travel: Ibiza, 4 February 2017. Set from the RTS.FM YouTube channel.",
+    uploadDate: "2017-02-06T09:54:23Z",
+    duration: "PT1H9M6S",
+    thumbnailUrl: "https://i.ytimg.com/vi/JW6NWVV5DRA/maxresdefault.jpg",
+  },
+  "yn5-eS-6ZCE": {
+    description:
+      "JADA, RTS.FM Travel: Ibiza, 4 February 2017. Set from the RTS.FM YouTube channel.",
+    uploadDate: "2017-02-06T08:41:53Z",
+    duration: "PT1H14M6S",
+    thumbnailUrl: "https://i.ytimg.com/vi/yn5-eS-6ZCE/maxresdefault.jpg",
+  },
+  "NDLj5GOlcM0": {
+    description:
+      "S.A.M. aka Samuel André Madsen plays a set from the MTM record shop in Ibiza, RTS.FM, 11 August 2018.",
+    uploadDate: "2018-09-06T11:15:40Z",
+    duration: "PT1H26M42S",
+    thumbnailUrl: "https://i.ytimg.com/vi/NDLj5GOlcM0/maxresdefault.jpg",
+  },
+  "B1ZQ_u35aTo": {
+    description:
+      "Nemec, RTS.FM Alicante, Spain, 11 September 2025. Set from the RTS.FM YouTube channel.",
+    uploadDate: "2025-09-11T18:00:06Z",
+    duration: "PT1H14M49S",
+    thumbnailUrl: "https://i.ytimg.com/vi/B1ZQ_u35aTo/maxresdefault.jpg",
+  },
 };
