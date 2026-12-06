@@ -46,6 +46,7 @@ export const TOPICS: Topic[] = [
       "digbeth-clubs-midlands-rail-hub-demolition-plans",
       "blitz-munich-closure",
       "printworks-london-reopening-2026",
+      "horst-brussels-cancels-club-season-police-vilvoorde",
     ],
     also: ["wilde-renate-berlin-club-history", "best-berlin-clubs-2026-guide"],
   },

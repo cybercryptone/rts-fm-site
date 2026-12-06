@@ -766,7 +766,8 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by Sebleouf, CC BY-SA 4.0, via Wikimedia Commons.",
     ticketStatus: "open",
     ticketUrl: "https://shotgun.live/fr/festivals/nuits-sonores-days",
-    lastVerified: "2026-11-24",
+    lastVerified: "2026-12-06",
+    updated: "2026-12-06",
     artists: [
       "carl-craig",
       "seth-troxler",
@@ -780,6 +781,13 @@ export const FESTIVALS: Festival[] = [
       "nina-kraviz",
       "motor-city-drum-ensemble",
       "maceo-plex",
+      "dj-hell",
+      "marcel-dettmann",
+      "moodymann",
+      "adam-beyer",
+      "noisia",
+      "traumer",
+      "nastia",
     ],
   },
   {
