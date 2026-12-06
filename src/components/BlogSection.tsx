@@ -9,7 +9,7 @@ const POPULAR_SLUGS = [
   "who-runs-berghain-ownership-operators",
   "best-berlin-clubs-2026-guide",
   "best-techno-house-festivals-2027",
-  "teenage-engineering-stop-making-synthesizers",
+  "teenage-engineering-history-products-op-1",
   "why-people-go-out-less-nightlife-data-2026",
 ];
 
