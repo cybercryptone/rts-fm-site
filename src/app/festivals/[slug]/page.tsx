@@ -49,20 +49,64 @@ function festivalMeta(festival: NonNullable<ReturnType<typeof getFestivalBySlug>
           ? `${start.getUTCDate()}-${end.getUTCDate()} ${m(end)}`
           : `${start.getUTCDate()} ${m(start)}-${end.getUTCDate()} ${m(end)}`;
   }
+  // Ticket wording only reflects a status or price actually verified on the
+  // vendor (see TicketStatus in festivals.ts); absent data adds nothing.
+  const sym: Record<string, string> = { EUR: "€", GBP: "£", USD: "$", CAD: "CA$" };
+  const price =
+    festival.ticketPrice != null && festival.ticketPriceCurrency
+      ? `${sym[festival.ticketPriceCurrency] ?? `${festival.ticketPriceCurrency} `}${Number.isInteger(festival.ticketPrice) ? festival.ticketPrice : festival.ticketPrice.toFixed(2)}`
+      : "";
+  const ticketShort =
+    festival.ticketStatus === "sold-out"
+      ? "Sold Out"
+      : festival.ticketStatus === "open"
+        ? price
+          ? `Tickets From ${price}`
+          : "Tickets on Sale"
+        : "";
   const candidates = [
+    year && dates && ticketShort ? `${festival.name} ${year}: ${dates}, ${ticketShort}` : "",
     year && dates ? `${festival.name} ${year}: ${dates}, Tickets & Guide` : "",
     year ? `${festival.name} ${year}: Dates, Tickets & Guide` : "",
     `${festival.name}: Dates, Tickets & Guide, ${festival.city}`,
     `${festival.name}: Dates, Tickets & Guide`,
   ].filter(Boolean);
   const title = candidates.find((t) => t.length <= 60) ?? candidates[candidates.length - 1];
+  const checked = festival.lastVerified
+    ? new Date(`${festival.lastVerified}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : "";
+  const ticketSentence =
+    festival.ticketStatus === "sold-out"
+      ? `Tickets were sold out when we checked${checked ? ` on ${checked}` : ""}. `
+      : festival.ticketStatus === "open"
+        ? `Tickets on sale${price ? ` from ${price}` : ""}${checked ? `, checked ${checked}` : ""}. `
+        : "";
   const lead =
     year && dates
-      ? `${festival.name} ${year} runs ${dates} in ${festival.city}. `
-      : "";
+      ? `${festival.name} ${year} runs ${dates} in ${festival.city}. ${ticketSentence}`
+      : ticketSentence
+        ? `${festival.name}${year ? ` ${year}` : ""}: ${ticketSentence.charAt(0).toLowerCase()}${ticketSentence.slice(1)}`
+        : "";
+  // Whole sentences only: add the festival's own description sentence by
+  // sentence while it fits, then a short closer, instead of cutting mid-clause.
+  const MAX = 155;
+  let built = lead.trim();
+  for (const sentence of festival.description.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [festival.description]) {
+    const next = `${built} ${sentence.trim()}`.trim();
+    if (next.length > MAX) break;
+    built = next;
+  }
+  if (`${built} Dates, tickets and travel.`.length <= MAX) built = `${built} Dates, tickets and travel.`;
   const description = festival.metaDescription
     ? metaDescription(festival.metaDescription)
-    : metaDescription(`${lead}${festival.description}`);
+    : built.length >= 110
+      ? built
+      : metaDescription(`${lead}${festival.description}`);
   return { title, description };
 }
 

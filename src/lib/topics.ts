@@ -83,6 +83,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "best-techno-house-festivals-2027",
     posts: [
+      "festival-ticket-sale-dates-2027",
       "time-warp-mannheim-2027-lineup",
       "coachella-2027-electronic-acts-charlotte-de-witte-solomun",
       "glastonbury-2027-electronic-acts-kraftwerk-underworld-chase-status",
@@ -380,6 +381,7 @@ export const TOPICS: Topic[] = [
       "alphatheta-djm-a7-four-channel-mixer",
       "native-instruments-inmusic-traktor-what-happens-next",
       "best-standalone-dj-systems-2026",
+      "best-rotary-dj-mixers-2027",
       "ableton-25-years-independence-gerhard-behles",
     ],
     also: ["ai-stem-separation-dj-tools"],
