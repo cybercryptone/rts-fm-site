@@ -84,6 +84,7 @@ export const TOPICS: Topic[] = [
     pillar: "best-techno-house-festivals-2027",
     posts: [
       "festival-ticket-sale-dates-2027",
+      "best-earplugs-clubs-festivals-2027",
       "time-warp-mannheim-2027-lineup",
       "coachella-2027-electronic-acts-charlotte-de-witte-solomun",
       "glastonbury-2027-electronic-acts-kraftwerk-underworld-chase-status",
@@ -151,6 +152,7 @@ export const TOPICS: Topic[] = [
       "top-10-yoyaku-instore-sessions-youtube",
     ],
     also: [
+      "best-dj-turntables-cartridges-2027",
       "vinyl-sales-record-2025",
       "vinyl-pressing-plant-capacity-crisis",
       "jd-twitch-optimo-record-collection-sale-world-of-echo",
@@ -382,6 +384,10 @@ export const TOPICS: Topic[] = [
       "native-instruments-inmusic-traktor-what-happens-next",
       "best-standalone-dj-systems-2026",
       "best-rotary-dj-mixers-2027",
+      "best-club-dj-mixers-2027",
+      "best-dj-turntables-cartridges-2027",
+      "how-to-record-dj-set-2027",
+      "gifts-for-djs-vinyl-lovers-2027",
       "ableton-25-years-independence-gerhard-behles",
     ],
     also: ["ai-stem-separation-dj-tools"],
