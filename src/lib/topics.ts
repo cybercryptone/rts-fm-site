@@ -37,6 +37,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "europe-club-closures-tracker",
     posts: [
+      "pepper-spray-attacks-european-clubs-2026",
       "club-policy-northern-ireland-saarbrucken-new-york",
       "uk-nightclub-closures-licensing-reform",
       "england-night-time-licensing-home-office-data-2026",
@@ -261,6 +262,7 @@ export const TOPICS: Topic[] = [
     posts: [
       "juan-atkins-dies-detroit-techno-pioneer",
       "detroit-movement-festival-20-years",
+      "movement-2027-lineup-detroit-first-names",
     ],
     also: ["best-techno-and-electronic-record-shops-2026"],
     links: [
