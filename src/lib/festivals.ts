@@ -510,7 +510,7 @@ export const FESTIVALS: Festival[] = [
     venueAddress: "Havenpark, Wethouder van Essenweg (official navigation address), Amsterdam",
     lastVerified: "2026-12-07",
     ticketStatus: "open",
-    updated: "2026-12-07",
+    updated: "2026-12-10",
     artists: ["oscar-mulero", "surgeon", "nastia", "luciano"],
   },
   {
