@@ -170,9 +170,9 @@ export const FESTIVALS: Festival[] = [
     ticketStatus: "open",
     ticketPrice: 160,
     ticketPriceCurrency: "EUR",
-    lastVerified: "2026-12-07",
-    updated: "2026-12-07",
-    artists: ["oscar-mulero", "amelie-lens", "charlotte-de-witte", "chris-stussy", "sara-landry", "surgeon", "nina-kraviz", "theo-parrish", "jeff-mills", "sven-vath", "kalabrese", "marcel-dettmann", "speedy-j"],
+    lastVerified: "2026-12-10",
+    updated: "2026-12-10",
+    artists: ["batu", "donato-dozzy", "chris-liebing", "honey-dijon", "peggy-gou", "carl-cox", "oscar-mulero", "amelie-lens", "charlotte-de-witte", "chris-stussy", "sara-landry", "surgeon", "nina-kraviz", "theo-parrish", "jeff-mills", "sven-vath", "kalabrese", "marcel-dettmann", "speedy-j"],
   },
   {
     slug: "mostra-barcelona",
@@ -195,7 +195,7 @@ export const FESTIVALS: Festival[] = [
     venue: "Vall d'Hebron Olympic Pavilion (opening night at Casa Montjuïc)",
     venueAddress: "Passeig de la Vall d'Hebron 166-176, 08035 Barcelona",
     lastVerified: "2026-12-07",
-    updated: "2026-12-07",
+    updated: "2026-12-10",
   },
   {
     slug: "elektrav-pamplona",
