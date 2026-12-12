@@ -34,6 +34,69 @@ export function generateStaticParams() {
 // Title and description lead with the edition year and dates, since that is
 // what searches for a festival ("rewire 2027", "houghton 2027 dates") ask.
 // Unconfirmed dates are never put in the title as if they were fixed.
+type FestivalData = NonNullable<ReturnType<typeof getFestivalBySlug>>;
+
+function festivalPrice(festival: FestivalData) {
+  const sym: Record<string, string> = { EUR: "€", GBP: "£", USD: "$", CAD: "CA$" };
+  return festival.ticketPrice != null && festival.ticketPriceCurrency
+    ? `${sym[festival.ticketPriceCurrency] ?? `${festival.ticketPriceCurrency} `}${Number.isInteger(festival.ticketPrice) ? festival.ticketPrice : festival.ticketPrice.toFixed(2)}`
+    : "";
+}
+
+// The answer capsule shown right under the H1: when, where and (only when
+// verified on the vendor) the ticket status. Built from festivals.ts so it
+// cannot drift from the structured data.
+function festivalAnswer(festival: FestivalData) {
+  const long = (iso: string, withYear = true) =>
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      ...(withYear ? { year: "numeric" as const } : {}),
+      timeZone: "UTC",
+    });
+  const year = festival.startDate?.slice(0, 4) ?? festival.nextEditionYear ?? null;
+  const name = year ? `${festival.name} ${year}` : festival.name;
+  // Only a plain, single venue fits a one-line answer: skip it when the venue
+  // field describes several places, and drop a trailing note in brackets.
+  const rawVenue = festival.venue ?? "";
+  const singleVenue = /;|^Multiple|one of many|other venues/.test(rawVenue)
+    ? ""
+    : rawVenue.split(/ \(|, including /)[0];
+  const place = `${singleVenue ? `at ${singleVenue} ` : ""}in ${festival.city}, ${festival.country}`;
+
+  if (festival.dateStatus === "tba" || !festival.startDate || !festival.endDate) {
+    return `${festival.name} has not announced its ${year ?? "next"} dates yet. The festival is based ${place}.`;
+  }
+
+  const { startDate, endDate } = festival;
+  const range =
+    startDate === endDate
+      ? long(startDate)
+      : startDate.slice(0, 7) === endDate.slice(0, 7)
+        ? `${Number(startDate.slice(8))} to ${long(endDate)}`
+        : `${long(startDate, startDate.slice(0, 4) !== endDate.slice(0, 4))} to ${long(endDate)}`;
+
+  if (festival.dateStatus === "estimated") {
+    return `${name} dates are not confirmed yet. Our estimate is ${range}, ${place}.`;
+  }
+
+  const over = new Date(`${endDate}T23:59:59Z`) < new Date();
+  const when = startDate === endDate ? `on ${range}` : `from ${range}`;
+  const dates = `${name} ${over ? "ran" : startDate === endDate ? "takes place" : "runs"} ${when} ${place}.`;
+
+  const checked = festival.lastVerified ? ` when we checked on ${long(festival.lastVerified)}` : "";
+  const price = festivalPrice(festival);
+  const tickets = over
+    ? ""
+    : festival.ticketStatus === "sold-out"
+      ? ` Tickets were sold out${checked}.`
+      : festival.ticketStatus === "open"
+        ? ` Tickets were on sale${price ? ` from ${price}` : ""}${checked}.`
+        : "";
+
+  return `${dates}${tickets}`;
+}
+
 function festivalMeta(festival: NonNullable<ReturnType<typeof getFestivalBySlug>>) {
   const year = festival.startDate ? festival.startDate.slice(0, 4) : (festival.nextEditionYear ?? null);
   const confirmed = festival.dateStatus === "confirmed" && festival.startDate && festival.endDate;
@@ -51,11 +114,7 @@ function festivalMeta(festival: NonNullable<ReturnType<typeof getFestivalBySlug>
   }
   // Ticket wording only reflects a status or price actually verified on the
   // vendor (see TicketStatus in festivals.ts); absent data adds nothing.
-  const sym: Record<string, string> = { EUR: "€", GBP: "£", USD: "$", CAD: "CA$" };
-  const price =
-    festival.ticketPrice != null && festival.ticketPriceCurrency
-      ? `${sym[festival.ticketPriceCurrency] ?? `${festival.ticketPriceCurrency} `}${Number.isInteger(festival.ticketPrice) ? festival.ticketPrice : festival.ticketPrice.toFixed(2)}`
-      : "";
+  const price = festivalPrice(festival);
   const ticketShort =
     festival.ticketStatus === "sold-out"
       ? "Sold Out"
@@ -359,7 +418,10 @@ export default async function FestivalPage({
           <h1 className="mt-3 font-display text-3xl font-bold uppercase tracking-[-0.02em] text-fg sm:text-4xl">
             {festival.name}
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-fg-dim sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-fg sm:text-base">
+            {festivalAnswer(festival)}
+          </p>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-fg-dim sm:text-base">
             {festival.description}
           </p>
 
