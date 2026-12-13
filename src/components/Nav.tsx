@@ -47,8 +47,10 @@ export default function Nav() {
           href="/"
           className="flex items-center gap-2 font-display text-lg tracking-tight text-fg"
         >
+          {/* 30.7px puts the bars exactly 1.5px apart (3 device pixels on retina).
+              At other sizes the thin bars beat against the pixel grid and fade in patches. */}
           <EqualizerLogo
-            className="h-5 w-auto aspect-[1685/1865]"
+            className="h-[30.7px] w-auto aspect-[1685/1865]"
             fill="currentColor"
             animated={false}
           />
