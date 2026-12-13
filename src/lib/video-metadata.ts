@@ -21,6 +21,12 @@ export type BlogVideoMeta = {
 };
 
 export const BLOG_VIDEO_META: Record<string, BlogVideoMeta> = {
+  iJO37AelcgI: {
+    description: "Ecler's documentary on the history of its mixers, with its founder, engineers and DJs.",
+    uploadDate: "2024-10-25T13:00:06Z",
+    duration: "PT54M31S",
+    thumbnailUrl: "https://i.ytimg.com/vi/iJO37AelcgI/maxresdefault.jpg",
+  },
   "Z5JfhrL-1fU": {
     description:
       "TYGAPAW's debut full-length for Tresor, Together You Gather All Power Applied Worldwide, released May 2026.",

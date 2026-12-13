@@ -401,6 +401,7 @@ export const TOPICS: Topic[] = [
       "best-standalone-dj-systems-2026",
       "best-rotary-dj-mixers-2027",
       "best-club-dj-mixers-2027",
+      "ecler-history-barcelona-dj-mixers",
       "best-dj-turntables-cartridges-2027",
       "how-to-record-dj-set-2027",
       "gifts-for-djs-vinyl-lovers-2027",
