@@ -9,6 +9,7 @@ import AboutFooter from "@/components/AboutFooter";
 import QuickWins from "@/components/QuickWins";
 import Cta from "@/components/Cta";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
+import InstagramEmbed from "@/components/InstagramEmbed";
 import SoundCloudEmbed from "@/components/SoundCloudEmbed";
 import BandcampEmbed from "@/components/BandcampEmbed";
 import { getAllPosts, getArticleImage, getPostBySlug } from "@/lib/blog";
@@ -208,6 +209,7 @@ const mdxComponents = {
   QuickWins,
   Cta,
   YouTubeEmbed,
+  InstagramEmbed,
   SoundCloudEmbed,
   BandcampEmbed,
 };
