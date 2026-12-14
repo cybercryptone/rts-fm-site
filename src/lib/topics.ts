@@ -222,6 +222,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "clubbing-in-spain-city-guide-2026",
     posts: [
+      "ilith-vinyl-set-db-studios-barcelona",
       "best-barcelona-clubs-2027-guide",
       "best-madrid-techno-clubs-2027-guide",
       "best-ibiza-clubs-2027-guide",

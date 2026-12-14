@@ -21,6 +21,13 @@ export type BlogVideoMeta = {
 };
 
 export const BLOG_VIDEO_META: Record<string, BlogVideoMeta> = {
+  c83dHstG89A: {
+    description:
+      "Ilith plays a two hour set on vinyl at dB Studios in Barcelona, recorded for RTS.FM.",
+    uploadDate: "2026-12-14T18:00:08Z",
+    duration: "PT2H8M56S",
+    thumbnailUrl: "https://i.ytimg.com/vi/c83dHstG89A/maxresdefault.jpg",
+  },
   iJO37AelcgI: {
     description: "Ecler's documentary on the history of its mixers, with its founder, engineers and DJs.",
     uploadDate: "2024-10-25T13:00:06Z",
