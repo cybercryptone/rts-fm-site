@@ -27,30 +27,19 @@ export default function AboutFooter({ tight = false }: { tight?: boolean }) {
               genre gatekeeping beyond that. If it moves a room after
               midnight, it belongs here.
             </p>
+            {/* Only pages the header menu does not reach. */}
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               <Link
                 href="/about"
                 className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
               >
-                editorial standards &amp; contact →
-              </Link>
-              <Link
-                href="/collaborate"
-                className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition-colors hover:text-fg"
-              >
-                collaborate with us →
+                about &amp; contact →
               </Link>
               <Link
                 href="/radio"
                 className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
               >
-                radio, explained →
-              </Link>
-              <Link
-                href="/artists"
-                className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
-              >
-                artist profiles →
+                how the radio works →
               </Link>
               <Link
                 href="/topics"

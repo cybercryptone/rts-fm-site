@@ -25,6 +25,14 @@ function isLinkActive(href: string, pathname: string | null): boolean {
   );
 }
 
+function PlayMark() {
+  return (
+    <svg viewBox="0 0 10 10" aria-hidden="true" className="h-2.5 w-2.5 fill-accent">
+      <path d="M1 0.5 9.5 5 1 9.5Z" />
+    </svg>
+  );
+}
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -81,8 +89,9 @@ export default function Nav() {
             href="https://www.youtube.com/@rts_fm"
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap rounded-full border border-line px-3 py-1.5 text-fg transition-colors hover:border-accent hover:text-accent"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#2b2e34] px-4 py-2 text-bg transition-colors hover:bg-fg"
           >
+            <PlayMark />
             watch on youtube
           </a>
         </nav>
@@ -124,8 +133,9 @@ export default function Nav() {
               href="https://www.youtube.com/@rts_fm"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent"
+              className="flex items-center gap-2 self-start rounded-full bg-[#2b2e34] px-5 py-3 text-bg"
             >
+              <PlayMark />
               watch on youtube
             </a>
           </div>

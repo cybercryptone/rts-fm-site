@@ -22,12 +22,6 @@ const POPULAR_ARTISTS = [
   "peggy-gou",
   "underground-resistance",
   "len-faki",
-  "seth-troxler",
-  "sven-marquardt",
-  "sonja-moonear",
-  "raresh",
-  "donato-dozzy",
-  "aphex-twin",
 ];
 
 export default function BlogSection() {
@@ -85,15 +79,15 @@ export default function BlogSection() {
           ))}
         </div>
 
-        <nav aria-label="Popular guides" className="mt-16 border-t border-line pt-8">
+        <nav aria-label="Popular guides" className="mt-10 border-t border-line pt-6">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">popular guides</p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+          <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
             <li>
               <Link
                 href="/festivals/calendar/2027"
                 className="text-sm font-semibold text-fg transition-colors hover:text-accent"
               >
-                Techno &amp; house festivals 2027: dates, cities, tickets <span className="text-accent">→</span>
+                Festival calendar 2027 <span className="text-accent">→</span>
               </Link>
             </li>
             {popular.map((post) => (
@@ -109,8 +103,8 @@ export default function BlogSection() {
           </ul>
           {popularArtists.length > 0 && (
             <>
-              <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">popular artist profiles</p>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">popular artist profiles</p>
+              <ul className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
                 {popularArtists.map((a) => (
                   <li key={a.slug}>
                     <Link
@@ -121,12 +115,20 @@ export default function BlogSection() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/artists"
+                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
+                  >
+                    all artists →
+                  </Link>
+                </li>
               </ul>
             </>
           )}
           <Link
             href="/topics"
-            className="mt-6 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
+            className="mt-5 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
           >
             browse all topics →
           </Link>
