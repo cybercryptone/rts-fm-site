@@ -37,6 +37,8 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "europe-club-closures-tracker",
     posts: [
+      "the-garage-glasgow-closing-trnsmt-cancelled",
+      "south-korea-live-club-dancing-ban",
       "pepper-spray-attacks-european-clubs-2026",
       "club-policy-northern-ireland-saarbrucken-new-york",
       "uk-nightclub-closures-licensing-reform",
@@ -84,6 +86,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "best-techno-house-festivals-2027",
     posts: [
+      "uk-ticket-touting-ban-resale-face-value",
       "festival-ticket-sale-dates-2027",
       "sonar-lisboa-2027-dates-tickets-lineup",
       "best-earplugs-clubs-festivals-2027",
@@ -171,6 +174,8 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "deezer-ai-uploads-streaming-flood",
     posts: [
+      "youtube-ai-music-subscription-payouts-voice-detection",
+      "carl-craig-suno-lawsuit-ai-music-names",
       "spotify-ai-persona-badge-ifpi-fraud",
       "deezer-ipsos-survey-ai-music-labelling-2026",
       "tidal-ai-music-ban-december-2026-deezer-survey",
@@ -260,6 +265,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "detroit-techno-guide-2026-clubs-labels-history",
     posts: [
+      "carl-craig-suno-lawsuit-ai-music-names",
       "juan-atkins-dies-detroit-techno-pioneer",
       "detroit-movement-festival-20-years",
       "movement-2027-lineup-detroit-first-names",
