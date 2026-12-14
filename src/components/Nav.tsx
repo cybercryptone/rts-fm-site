@@ -58,7 +58,7 @@ export default function Nav() {
           RTS.FM
         </Link>
 
-        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-[0.18em] text-fg-dim lg:flex">
+        <nav className="hidden items-center gap-6 xl:gap-8 font-mono text-xs uppercase tracking-[0.18em] text-fg-dim lg:flex">
           {LINKS.map((l) => {
             const isActive = isLinkActive(l.href, pathname);
             return (
@@ -78,12 +78,12 @@ export default function Nav() {
             );
           })}
           <a
-            href="https://t.me/rtsfm"
+            href="https://www.youtube.com/@rts_fm"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-line px-3 py-1.5 text-fg transition-colors hover:border-accent hover:text-accent"
+            className="whitespace-nowrap rounded-full border border-line px-3 py-1.5 text-fg transition-colors hover:border-accent hover:text-accent"
           >
-            join telegram
+            watch on youtube
           </a>
         </nav>
 
@@ -121,12 +121,12 @@ export default function Nav() {
               );
             })}
             <a
-              href="https://t.me/rtsfm"
+              href="https://www.youtube.com/@rts_fm"
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent"
             >
-              join telegram
+              watch on youtube
             </a>
           </div>
         </div>
