@@ -5,12 +5,17 @@ import { formatDateCompact } from "@/lib/format";
 
 // Evergreen pages that earn most of the site's traffic. They are pinned here
 // so the homepage links straight to them instead of only to the newest posts.
-const POPULAR_SLUGS = [
-  "who-runs-berghain-ownership-operators",
-  "best-berlin-clubs-2026-guide",
-  "best-techno-house-festivals-2027",
-  "teenage-engineering-history-products-op-1",
-  "why-people-go-out-less-nightlife-data-2026",
+// Labels are short on purpose: the full titles made the block unreadable.
+const GUIDES_2027 = [
+  { href: "/festivals/calendar/2027", label: "Festival calendar 2027" },
+  { href: "/blog/best-techno-house-festivals-2027", label: "Best techno and house festivals 2027" },
+  { href: "/blog/best-berlin-clubs-2026-guide", label: "Best Berlin clubs 2027" },
+];
+
+const EXPLAINERS = [
+  { href: "/blog/who-runs-berghain-ownership-operators", label: "Who owns Berghain?" },
+  { href: "/blog/why-people-go-out-less-nightlife-data-2026", label: "Are young adults going out less?" },
+  { href: "/blog/teenage-engineering-history-products-op-1", label: "Teenage Engineering and the OP-1" },
 ];
 
 // Artist profiles that draw the most search interest; pinned on the homepage
@@ -24,6 +29,50 @@ const POPULAR_ARTISTS = [
   "len-faki",
 ];
 
+const ROW =
+  "group flex items-center justify-between gap-4 py-3.5 text-[15px] font-semibold text-fg transition-colors hover:text-accent";
+
+function IndexColumn({
+  title,
+  more,
+  children,
+}: {
+  title: string;
+  more?: { href: string; label: string };
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4 pb-3 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <p className="text-accent">{title}</p>
+        {more && (
+          <Link href={more.href} className="text-fg-dim transition-colors hover:text-accent">
+            {more.label} →
+          </Link>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function LinkRows({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <ul>
+      {links.map((link) => (
+        <li key={link.href} className="border-t border-line">
+          <Link href={link.href} className={ROW}>
+            {link.label}
+            <span aria-hidden="true" className="text-fg-dim transition-colors group-hover:text-accent">
+              →
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function BlogSection() {
   const all = getAllPosts();
   const posts = all.slice(0, 3);
@@ -31,10 +80,6 @@ export default function BlogSection() {
   const popularArtists = POPULAR_ARTISTS.map((slug) => artistsBySlug.get(slug)).filter(
     (a): a is NonNullable<ReturnType<typeof artistsBySlug.get>> => !!a,
   );
-  const popular = POPULAR_SLUGS.map((slug) => all.find((p) => p.slug === slug)).filter(
-    (p): p is NonNullable<typeof p> => !!p,
-  );
-
   if (posts.length === 0) return null;
 
   return (
@@ -79,59 +124,25 @@ export default function BlogSection() {
           ))}
         </div>
 
-        <nav aria-label="Popular guides" className="mt-10 border-t border-line pt-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">popular guides</p>
-          <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
-            <li>
-              <Link
-                href="/festivals/calendar/2027"
-                className="text-sm font-semibold text-fg transition-colors hover:text-accent"
-              >
-                Festival calendar 2027 <span className="text-accent">→</span>
-              </Link>
-            </li>
-            {popular.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="text-sm font-semibold text-fg transition-colors hover:text-accent"
-                >
-                  {post.title} <span className="text-accent">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {popularArtists.length > 0 && (
-            <>
-              <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">popular artist profiles</p>
-              <ul className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                {popularArtists.map((a) => (
-                  <li key={a.slug}>
-                    <Link
-                      href={`/artists/${a.slug}`}
-                      className="text-sm font-semibold text-fg transition-colors hover:text-accent"
-                    >
-                      {a.name}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/artists"
-                    className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
-                  >
-                    all artists →
+        <nav aria-label="Popular guides" className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-3">
+          <IndexColumn title="2027 guides">
+            <LinkRows links={GUIDES_2027} />
+          </IndexColumn>
+          <IndexColumn title="explainers" more={{ href: "/topics", label: "all topics" }}>
+            <LinkRows links={EXPLAINERS} />
+          </IndexColumn>
+          <IndexColumn title="artists" more={{ href: "/artists", label: "all artists" }}>
+            {/* Columns follow their longest name, so none of them wraps. */}
+            <ul className="grid grid-cols-[auto_auto] gap-x-4">
+              {popularArtists.map((a) => (
+                <li key={a.slug} className="border-t border-line">
+                  <Link href={`/artists/${a.slug}`} className={ROW}>
+                    {a.name}
                   </Link>
                 </li>
-              </ul>
-            </>
-          )}
-          <Link
-            href="/topics"
-            className="mt-5 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
-          >
-            browse all topics →
-          </Link>
+              ))}
+            </ul>
+          </IndexColumn>
         </nav>
       </div>
     </section>
