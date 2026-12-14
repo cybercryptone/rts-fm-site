@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import Nav from "@/components/Nav";
+import CollaborateLine from "@/components/CollaborateLine";
 import AboutFooter from "@/components/AboutFooter";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { getAllArtists, getArtistBySlug, type ArtistMeta } from "@/lib/artists";
@@ -480,6 +481,7 @@ export default async function ArtistPage({
           )}
 
           <RelatedLinks groups={relatedForArtist(artist)} />
+          <CollaborateLine />
         </article>
       </main>
       <AboutFooter />

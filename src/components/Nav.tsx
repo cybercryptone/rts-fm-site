@@ -12,14 +12,15 @@ const LINKS = [
   { href: "/artists", label: "artists" },
   { href: "/festivals", label: "festivals" },
   { href: "/#about", label: "about" },
+  { href: "/collaborate", label: "collaborate" },
 ];
 
-// Only /blog, /artists and /festivals are real routes (the rest are homepage
-// anchors), so this is the one place "active" means anything beyond a
+// Only /blog, /artists, /festivals and /collaborate are real routes (the rest
+// are homepage anchors), so this is the one place "active" means anything beyond a
 // same-page jump.
 function isLinkActive(href: string, pathname: string | null): boolean {
   return (
-    (href === "/blog" || href === "/artists" || href === "/festivals") &&
+    ["/blog", "/artists", "/festivals", "/collaborate"].includes(href) &&
     !!pathname?.startsWith(href)
   );
 }
@@ -57,7 +58,7 @@ export default function Nav() {
           RTS.FM
         </Link>
 
-        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-[0.18em] text-fg-dim sm:flex">
+        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-[0.18em] text-fg-dim lg:flex">
           {LINKS.map((l) => {
             const isActive = isLinkActive(l.href, pathname);
             return (
@@ -91,7 +92,7 @@ export default function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Toggle menu"
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 sm:hidden"
+          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
             className={`h-px w-5 bg-fg transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
@@ -103,7 +104,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <div className="border-t border-line bg-bg px-6 py-6 font-mono text-sm uppercase tracking-[0.18em] text-fg-dim sm:hidden">
+        <div className="border-t border-line bg-bg px-6 py-6 font-mono text-sm uppercase tracking-[0.18em] text-fg-dim lg:hidden">
           <div className="flex flex-col gap-5">
             {LINKS.map((l) => {
               const isActive = isLinkActive(l.href, pathname);

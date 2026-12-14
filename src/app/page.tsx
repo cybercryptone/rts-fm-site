@@ -5,6 +5,7 @@ import RadioSection from "@/components/RadioSection";
 import LabelSection from "@/components/LabelSection";
 import BlogSection from "@/components/BlogSection";
 import AboutFooter from "@/components/AboutFooter";
+import CollaborateSection from "@/components/CollaborateSection";
 import {
   ARCHIVE_SETS,
   archiveSetIsoDate,
@@ -57,8 +58,9 @@ export default function Home() {
         <RadioSection aboutLink />
         <LabelSection />
         <BlogSection />
+        <CollaborateSection />
       </main>
-      <AboutFooter />
+      <AboutFooter tight />
     </>
   );
 }

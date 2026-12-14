@@ -39,7 +39,7 @@ const contactJsonLd = {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      url: "https://t.me/rtsfm",
+      url: `${SITE.url}/collaborate`,
     },
   },
 };
@@ -128,8 +128,14 @@ export default function AboutPage() {
             Contact
           </h2>
           <p className="mt-5 text-sm leading-relaxed text-fg-dim sm:text-base">
-            The fastest way to reach the team, whether for a correction, a tip, or
-            anything else, is{" "}
+            To propose a collaboration, send a tip or report a mistake, use the{" "}
+            <Link
+              href="/collaborate"
+              className="text-fg underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+            >
+              form on our collaborate page
+            </Link>
+            . It comes straight to the team, and we read everything. News and new sets go out on{" "}
             <a
               href="https://t.me/rtsfm"
               target="_blank"
@@ -138,7 +144,7 @@ export default function AboutPage() {
             >
               our Telegram channel
             </a>
-            . We read everything that comes in there.
+            .
           </p>
         </div>
       </main>

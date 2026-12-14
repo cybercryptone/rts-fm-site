@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { SITE, SOCIALS } from "@/lib/data";
+import SocialLinks from "@/components/SocialLinks";
+import { SITE } from "@/lib/data";
 
-export default function AboutFooter() {
+// `tight` is for pages whose last block is a card with its own edge, where the
+// usual top padding reads as a hole.
+export default function AboutFooter({ tight = false }: { tight?: boolean }) {
   return (
-    <footer id="about" className="px-6 pb-32 pt-24 sm:px-10 sm:pb-36 sm:pt-32">
+    <footer id="about" className={`px-6 pb-32 sm:px-10 sm:pb-36 ${tight ? "pt-16" : "pt-24 sm:pt-32"}`}>
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
@@ -32,6 +35,12 @@ export default function AboutFooter() {
                 editorial standards &amp; contact →
               </Link>
               <Link
+                href="/collaborate"
+                className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition-colors hover:text-fg"
+              >
+                collaborate with us →
+              </Link>
+              <Link
                 href="/radio"
                 className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
               >
@@ -52,32 +61,10 @@ export default function AboutFooter() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim">
-                connect
-              </p>
-              <div className="mt-5 flex flex-col divide-y divide-line border-t border-line">
-                {SOCIALS.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between py-3 font-display text-lg font-bold uppercase tracking-[-0.01em] text-fg transition-colors hover:text-accent"
-                  >
-                    {s.label}
-                    <span className="font-mono text-xs normal-case tracking-[0.1em] text-fg-dim transition-colors group-hover:text-accent">
-                      ↗
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+          <SocialLinks />
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-dim sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-dim sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {SITE.founded}—{new Date().getFullYear()} {SITE.name} — online underground radio
           </span>

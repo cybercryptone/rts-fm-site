@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import Nav from "@/components/Nav";
+import CollaborateLine from "@/components/CollaborateLine";
 import AboutFooter from "@/components/AboutFooter";
 import QuickWins from "@/components/QuickWins";
 import Cta from "@/components/Cta";
@@ -347,6 +348,7 @@ export default async function BlogPost({
 
           <RelatedLinks groups={relatedForPost(post.slug)} />
           <ListenBlock />
+          <CollaborateLine />
         </article>
       </main>
       <AboutFooter />
