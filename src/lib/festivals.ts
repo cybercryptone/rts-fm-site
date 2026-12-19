@@ -305,8 +305,8 @@ export const FESTIVALS: Festival[] = [
     ticketPrice: 239.95,
     ticketPriceCurrency: "EUR",
     lastVerified: "2026-12-12",
-    updated: "2026-12-12",
-    artists: ["charlotte-de-witte", "nina-kraviz", "joseph-capriati", "marco-carola", "chris-stussy", "sara-landry", "amelie-lens", "jeff-mills", "traumer"],
+    updated: "2026-12-18",
+    artists: ["charlotte-de-witte", "nina-kraviz", "joseph-capriati", "marco-carola", "chris-stussy", "sara-landry", "amelie-lens", "jeff-mills", "traumer", "ben-klock", "marcel-dettmann", "adam-beyer", "seth-troxler", "maceo-plex"],
   },
   {
     slug: "nachtdigital",
