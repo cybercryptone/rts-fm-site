@@ -27,7 +27,7 @@ export default function AboutFooter({ tight = false }: { tight?: boolean }) {
               genre gatekeeping beyond that. If it moves a room after
               midnight, it belongs here.
             </p>
-            {/* Only pages the header menu does not reach. */}
+            {/* Secondary pages; the label page is linked here as well as in the header. */}
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               <Link
                 href="/about"
@@ -40,6 +40,12 @@ export default function AboutFooter({ tight = false }: { tight?: boolean }) {
                 className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
               >
                 how the radio works →
+              </Link>
+              <Link
+                href="/label"
+                className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg-dim transition-colors hover:text-accent"
+              >
+                the label →
               </Link>
               <Link
                 href="/topics"

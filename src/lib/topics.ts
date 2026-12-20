@@ -37,6 +37,7 @@ export const TOPICS: Topic[] = [
     ],
     pillar: "europe-club-closures-tracker",
     posts: [
+      "drumsheds-london-ends-music-programme-carl-cox-kaytranada",
       "the-garage-glasgow-closing-trnsmt-cancelled",
       "south-korea-live-club-dancing-ban",
       "pepper-spray-attacks-european-clubs-2026",

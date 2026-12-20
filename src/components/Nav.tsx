@@ -6,23 +6,19 @@ import { usePathname } from "next/navigation";
 import EqualizerLogo from "./EqualizerLogo";
 
 const LINKS = [
-  { href: "/#radio", label: "radio" },
-  { href: "/#label", label: "label" },
+  { href: "/radio", label: "radio" },
+  { href: "/label", label: "label" },
   { href: "/blog", label: "blog" },
   { href: "/artists", label: "artists" },
   { href: "/festivals", label: "festivals" },
-  { href: "/#about", label: "about" },
+  { href: "/about", label: "about" },
   { href: "/collaborate", label: "collaborate" },
 ];
 
-// Only /blog, /artists, /festivals and /collaborate are real routes (the rest
-// are homepage anchors), so this is the one place "active" means anything beyond a
-// same-page jump.
+// Every menu item is a real route (no homepage anchors), so Google can treat
+// each one as its own page; "active" just means the current path is inside it.
 function isLinkActive(href: string, pathname: string | null): boolean {
-  return (
-    ["/blog", "/artists", "/festivals", "/collaborate"].includes(href) &&
-    !!pathname?.startsWith(href)
-  );
+  return !!pathname?.startsWith(href);
 }
 
 function PlayMark() {

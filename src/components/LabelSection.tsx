@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { RELEASES } from "@/lib/data";
 
 export default function LabelSection() {
@@ -19,7 +20,14 @@ export default function LabelSection() {
         </div>
 
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-fg-dim sm:text-base">
-          Releases from the RTS.FM roster.
+          Releases from the RTS.FM roster.{" "}
+          <Link
+            href="/label"
+            className="text-fg underline decoration-line underline-offset-4 hover:text-accent"
+          >
+            About the label and all {RELEASES.length} releases
+          </Link>
+          .
         </p>
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
