@@ -8,7 +8,7 @@ export default function AboutFooter({ tight = false }: { tight?: boolean }) {
   return (
     <footer id="about" className={`px-6 pb-32 sm:px-10 sm:pb-36 ${tight ? "pt-16" : "pt-24 sm:pt-32"}`}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-baseline">
           <div>
             <h2 className="font-display text-4xl font-bold uppercase tracking-[-0.02em] text-fg sm:text-5xl">
               About

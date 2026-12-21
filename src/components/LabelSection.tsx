@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RELEASES } from "@/lib/data";
+import LabelCarousel from "@/components/LabelCarousel";
 
 export default function LabelSection() {
   return (
@@ -30,14 +31,14 @@ export default function LabelSection() {
           .
         </p>
 
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {RELEASES.slice(0, 8).map((r) => (
+        <LabelCarousel>
+          {RELEASES.map((r) => (
             <a
               key={r.cat}
               href={r.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-line bg-bg-elevated transition-colors hover:border-accent/60"
+              className="group relative flex aspect-square w-[62vw] max-w-[320px] shrink-0 snap-start flex-col sm:w-[300px] lg:w-[calc((100%-3rem)/4)] lg:max-w-none justify-between overflow-hidden rounded-xl border border-line bg-bg-elevated transition-colors hover:border-accent/60"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted label cover art (public/images/covers); small fixed-size tiles, not worth Next/Image */}
               <img
@@ -78,7 +79,7 @@ export default function LabelSection() {
               </div>
             </a>
           ))}
-        </div>
+        </LabelCarousel>
       </div>
     </section>
   );
