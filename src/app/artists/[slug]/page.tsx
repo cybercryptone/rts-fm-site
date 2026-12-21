@@ -21,6 +21,7 @@ import {
   extractFaqItems,
   extractYouTubeEmbeds,
   faqJsonLd,
+  isoDateTime,
   videoObjectJsonLd,
 } from "@/lib/schema";
 import { ARTIST_VIDEO_META } from "@/lib/artist-video-metadata";
@@ -234,8 +235,8 @@ export default async function ArtistPage({
     "@type": "ProfilePage",
     // Real dates for when this profile page itself was written (from git
     // history, see lib/artists.ts), not the artist's own career dates.
-    ...(artist.dateCreated ? { dateCreated: artist.dateCreated } : {}),
-    ...(artist.dateModified ? { dateModified: artist.dateModified } : {}),
+    ...(artist.dateCreated ? { dateCreated: isoDateTime(artist.dateCreated) } : {}),
+    ...(artist.dateModified ? { dateModified: isoDateTime(artist.dateModified) } : {}),
     mainEntity: {
       "@type": "MusicGroup",
       name: artist.name,
