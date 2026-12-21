@@ -98,9 +98,9 @@ export const FESTIVALS: Festival[] = [
     ticketStatus: "open",
     venue: "Berghain (one of many Berlin venues; CTM has no single home venue)",
     venueAddress: "Am Wriezener Bahnhof, 10243 Berlin",
-    lastVerified: "2026-12-12",
-    updated: "2026-12-07",
-    artists: ["spekki-webu"],
+    lastVerified: "2026-12-21",
+    updated: "2026-12-21",
+    artists: ["spekki-webu", "ellen-allien", "modeselektor", "kali-malone", "alva-noto", "loraine-james"],
   },
   {
     slug: "dgtl-amsterdam",
@@ -225,7 +225,9 @@ export const FESTIVALS: Festival[] = [
       "ElektrAV 2027, 19 and 20 February in Pamplona: Mathew Jonson, Tommy Four Seven, Bas Mooy and more. Venue, line-up and two-day pass price.",
     venue: "Sala de Armas de la Ciudadela",
     venueAddress: "Avenida del Ejército s/n, 31001 Pamplona",
-    lastVerified: "2026-12-12",
+    lastVerified: "2026-12-21",
+    updated: "2026-12-21",
+    artists: ["tommy-four-seven", "mathew-jonson", "terence-fixmer"],
   },
   {
     slug: "sea-you-festival",
