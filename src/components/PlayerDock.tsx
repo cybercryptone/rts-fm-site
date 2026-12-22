@@ -2,6 +2,8 @@
 
 import { usePlayer } from "@/lib/PlayerProvider";
 import { formatTime } from "@/lib/format";
+import { usePlayerSkin } from "@/lib/playerSkin";
+import SkinDot from "./SkinDot";
 
 function SkipIcon({ direction }: { direction: "back" | "forward" }) {
   return (
@@ -57,6 +59,7 @@ export default function PlayerDock() {
     next,
     skip,
   } = usePlayer();
+  const { skin } = usePlayerSkin();
 
   const label = currentEpisode
     ? currentEpisode.title
@@ -69,7 +72,7 @@ export default function PlayerDock() {
       className="fixed inset-x-0 bottom-0 z-40 px-3 sm:px-6"
       style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
     >
-      <div className="glass-dark mx-auto flex max-w-[1400px] items-center gap-3 rounded-xl px-3 py-2.5 sm:gap-4 sm:px-5 sm:py-3">
+      <div data-skin={skin.id} className="glass-dark mx-auto flex max-w-[1400px] items-center gap-3 rounded-xl px-3 py-2.5 sm:gap-4 sm:px-5 sm:py-3">
         <button
           type="button"
           onClick={() => skip(-30)}
@@ -142,6 +145,8 @@ export default function PlayerDock() {
             <SoundCloudIcon />
           </a>
         )}
+
+        <SkinDot />
 
         <button
           type="button"

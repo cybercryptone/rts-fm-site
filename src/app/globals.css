@@ -428,6 +428,33 @@ body::before {
   border-radius: 20px;
 }
 
+/* Player skins: scoped to elements carrying data-skin (dock and player card). */
+[data-skin="phosphor"] {
+  --accent: #39ff6a;
+  --accent-soft: #39ff6a;
+  --color-accent: #39ff6a;
+  --color-accent-soft: #39ff6a;
+  --glass-bg: rgba(8, 24, 14, 0.72);
+}
+[data-skin="ice"] {
+  --accent: #4cc9ff;
+  --accent-soft: #4cc9ff;
+  --color-accent: #4cc9ff;
+  --color-accent-soft: #4cc9ff;
+  --glass-bg: rgba(8, 20, 32, 0.72);
+}
+[data-skin="magenta"] {
+  --accent: #ff3da8;
+  --accent-soft: #ff3da8;
+  --color-accent: #ff3da8;
+  --color-accent-soft: #ff3da8;
+  --glass-bg: rgba(30, 8, 22, 0.72);
+}
+
+[data-skin] input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
 .crosshair {
   position: absolute;
   width: 12px;

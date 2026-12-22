@@ -2,6 +2,8 @@
 
 import { usePlayer } from "@/lib/PlayerProvider";
 import { formatTime, splitTitle } from "@/lib/format";
+import { usePlayerSkin } from "@/lib/playerSkin";
+import SkinDot from "./SkinDot";
 
 export default function PlayerCard() {
   const {
@@ -17,6 +19,7 @@ export default function PlayerCard() {
     togglePlay,
     seekTo,
   } = usePlayer();
+  const { skin } = usePlayerSkin();
 
   const recent = episodes.slice(0, 5);
   const progress = duration > 0 ? currentTime / duration : 0;
@@ -28,7 +31,7 @@ export default function PlayerCard() {
   const nowPlaying = currentEpisode ? splitTitle(currentEpisode.title) : null;
 
   return (
-    <div className="glass-dark relative flex h-full flex-col justify-between rounded-2xl p-8 sm:p-10">
+    <div data-skin={skin.id} className="glass-dark relative flex h-full flex-col justify-between rounded-2xl p-8 sm:p-10">
       <span className="crosshair -left-[6px] -top-[6px]" />
       <span className="crosshair -right-[6px] -top-[6px]" />
       <span className="crosshair -bottom-[6px] -left-[6px]" />
@@ -41,6 +44,8 @@ export default function PlayerCard() {
           />
           {statusLabel}
         </span>
+        <div className="flex items-center gap-3">
+        <SkinDot />
         <div className="flex items-end gap-[3px]" aria-hidden="true">
           {[0.4, 1, 0.6, 0.85, 0.5].map((d, i) => (
             <span
@@ -52,6 +57,7 @@ export default function PlayerCard() {
               }}
             />
           ))}
+        </div>
         </div>
       </div>
 
@@ -95,7 +101,7 @@ export default function PlayerCard() {
           value={Number.isFinite(progress) ? progress : 0}
           onChange={(e) => seekTo(Number(e.target.value))}
           disabled={!currentEpisode}
-          className="w-full accent-[#ff5000] disabled:opacity-30"
+          className="w-full accent-accent disabled:opacity-30"
           aria-label="Seek"
         />
         <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums tracking-[-0.01em] text-white/50">
