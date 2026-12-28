@@ -74,3 +74,34 @@ export function getWebpVariant(src: string | undefined) {
   webpCache.set(src, out);
   return out;
 }
+
+function publicVariant(webp: string, suffix: string) {
+  const variant = webp.replace(/\.webp$/, `-${suffix}.webp`);
+  const file = localPath(variant);
+  return file && existsSync(file) ? variant : undefined;
+}
+
+// srcset for the page column: the 800px copy for phones plus the full WebP.
+export function getWebpSrcSet(src: string | undefined) {
+  const webp = getWebpVariant(src);
+  if (!webp) return undefined;
+  const small = publicVariant(webp, "800w");
+  const dims = getImageDims(src);
+  return small && dims ? `${small} 800w, ${webp} ${Math.min(dims.width, 1600)}w` : webp;
+}
+
+// The WebP to use for small square tiles.
+export function getTileVariant(src: string | undefined) {
+  const webp = getWebpVariant(src);
+  return webp ? (publicVariant(webp, "640w") ?? webp) : undefined;
+}
+
+// The 1200x630 card made by scripts/optimize-images.mjs for a narrow or SVG
+// lead picture, used for link previews. Other images are returned unchanged.
+export function getShareImage(src: string) {
+  const m = src.match(/^((?:https:\/\/rts\.fm)?)\/images\/([^?#]+)\.\w+$/);
+  if (!m) return src;
+  const card = `/images/share/${m[2].replace(/\//g, "-")}.jpg`;
+  const file = localPath(card);
+  return file && existsSync(file) ? `${m[1]}${card}` : src;
+}

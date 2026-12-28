@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RELEASES } from "@/lib/data";
 import LabelCarousel from "@/components/LabelCarousel";
+import Picture from "@/components/Picture";
 
 export default function LabelSection() {
   return (
@@ -40,11 +41,10 @@ export default function LabelSection() {
               rel="noopener noreferrer"
               className="group relative flex aspect-square w-[62vw] max-w-[320px] shrink-0 snap-start flex-col sm:w-[300px] lg:w-[calc((100%-3rem)/4)] lg:max-w-none justify-between overflow-hidden rounded-xl border border-line bg-bg-elevated transition-colors hover:border-accent/60"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted label cover art (public/images/covers); small fixed-size tiles, not worth Next/Image */}
-              <img
+              <Picture
                 src={r.cover}
                 alt={`${r.artist} — ${r.cat} cover art`}
-                loading="lazy"
+                tile
                 className="absolute inset-0 h-full w-full object-cover text-[0px] transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/5 to-transparent" />

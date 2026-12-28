@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p ${PORT:-3000}",
     "lint": "eslint",
-    "check:festivals": "node scripts/check-festivals.mjs"
+    "check:festivals": "node scripts/check-festivals.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "fast-xml-parser": "^5.11.1",

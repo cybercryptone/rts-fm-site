@@ -16,9 +16,18 @@ const securityHeaders = [
   },
 ];
 
+// Files in /public are sent with max-age=0 by default, so browsers re-check
+// every picture on every visit. Their names are not hashed, so keep the
+// window to a week: a replaced file shows up for everyone within that time.
+const imageCache = [
+  { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
+];
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      { source: "/images/:path*", headers: imageCache },
+      { source: "/og-image.jpg", headers: imageCache },
       {
         source: "/:path*",
         headers: securityHeaders,

@@ -1,4 +1,3 @@
-import { getImageDims } from "@/lib/image-dims";
 import type { Metadata } from "next";
 import { Children, isValidElement } from "react";
 import Link from "next/link";
@@ -26,6 +25,8 @@ import { relatedForFestival } from "@/lib/related";
 import RelatedLinks from "@/components/RelatedLinks";
 import { getFestivalContent } from "@/lib/festival-content";
 import { breadcrumbJsonLd, eventJsonLd, extractFaqItems, faqJsonLd } from "@/lib/schema";
+import Picture from "@/components/Picture";
+import { getShareImage } from "@/lib/image-dims";
 
 export function generateStaticParams() {
   return FESTIVALS.map((festival) => ({ slug: festival.slug }));
@@ -187,32 +188,23 @@ export async function generateMetadata({
       url: `/festivals/${slug}`,
       title,
       description,
-      images: [festival.image ?? "/og-image.jpg"],
+      images: [getShareImage(festival.image ?? "/og-image.jpg")],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [festival.image ?? "/og-image.jpg"],
+      images: [getShareImage(festival.image ?? "/og-image.jpg")],
     },
   };
 }
 
 // Same figure/figcaption-out-of-<p> hydration fix used on blog/artist pages
 // — see src/app/blog/[slug]/page.tsx for the full rationale.
-function MdxFigureImg({ alt, ...props }: React.ComponentProps<"img">) {
-  const dims = getImageDims(typeof props.src === "string" ? props.src : undefined);
+function MdxFigureImg({ alt, src, ...props }: React.ComponentProps<"img">) {
+  if (typeof src !== "string") return null;
   return (
-    /* eslint-disable-next-line @next/next/no-img-element -- external, CC-licensed editorial images; not worth Next/Image's remote-domain allowlisting for one-off credits */
-    <img
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      width={dims?.width}
-      height={dims?.height}
-      className="h-auto w-full rounded-xl border border-line object-cover"
-      {...props}
-    />
+    <Picture {...props} src={src} alt={alt} className="h-auto w-full rounded-xl border border-line object-cover" />
   );
 }
 
@@ -476,13 +468,10 @@ export default async function FestivalPage({
 
           {festival.image && (
             <figure className="mt-7">
-              {/* eslint-disable-next-line @next/next/no-img-element -- external, CC-licensed editorial image; not worth Next/Image's remote-domain allowlisting for one-off credits */}
-              <img
+              <Picture
                 src={festival.image}
                 alt={festival.imageAlt ?? festival.name}
-                width={getImageDims(festival.image)?.width}
-                height={getImageDims(festival.image)?.height}
-                loading="lazy"
+                priority
                 className="w-full rounded-xl border border-line object-cover"
               />
               {festival.imageCredit && (

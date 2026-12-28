@@ -15,7 +15,6 @@ import SoundCloudEmbed from "@/components/SoundCloudEmbed";
 import BandcampEmbed from "@/components/BandcampEmbed";
 import { getAllPosts, getArticleImage, getPostBySlug } from "@/lib/blog";
 import { formatDate, metaDescription } from "@/lib/format";
-import { getImageDims, getWebpVariant } from "@/lib/image-dims";
 import { relatedForPost } from "@/lib/related";
 import RelatedLinks from "@/components/RelatedLinks";
 import { getTopicForPost } from "@/lib/topics";
@@ -32,6 +31,8 @@ import {
   videoObjectJsonLd,
 } from "@/lib/schema";
 import { BLOG_VIDEO_META } from "@/lib/video-metadata";
+import Picture from "@/components/Picture";
+import { getShareImage } from "@/lib/image-dims";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -45,7 +46,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  const articleImage = getArticleImage(post) ?? `${SITE.url}/og-image.jpg`;
+  const articleImage = getShareImage(getArticleImage(post) ?? `${SITE.url}/og-image.jpg`);
   return {
     title: { absolute: post.title },
     description: metaDescription(post.excerpt),
@@ -77,34 +78,17 @@ export async function generateMetadata({
 // hero (house rule) and so must load eagerly for LCP; later images stay lazy.
 const heroImage = cache(() => ({ src: "" }));
 
-function MdxFigureImg({ alt, ...props }: React.ComponentProps<"img">) {
-  const isHero = !!props.src && props.src === heroImage().src;
-  const src = typeof props.src === "string" ? props.src : undefined;
-  const dims = getImageDims(src);
-  const webp = getWebpVariant(src);
-  const img = (
-    /* eslint-disable-next-line @next/next/no-img-element -- external, CC-licensed editorial images; not worth Next/Image's remote-domain allowlisting for one-off blog credits */
-    <img
-      alt={alt}
-      loading={isHero ? "eager" : "lazy"}
-      fetchPriority={isHero ? "high" : undefined}
-      decoding="async"
-      width={dims?.width}
-      height={dims?.height}
-      className="h-auto w-full rounded-xl border border-line object-cover"
+function MdxFigureImg({ alt, src, ...props }: React.ComponentProps<"img">) {
+  if (typeof src !== "string") return null;
+  const isHero = !!src && src === heroImage().src;
+  return (
+    <Picture
       {...props}
+      src={src}
+      alt={alt}
+      priority={isHero}
+      className="h-auto w-full rounded-xl border border-line object-cover"
     />
-  );
-  // Self-hosted images with a .webp sibling are offered as WebP first, with
-  // the original JPEG/PNG as the fallback for browsers and crawlers that
-  // ignore <source>.
-  return webp ? (
-    <picture>
-      <source type="image/webp" srcSet={webp} />
-      {img}
-    </picture>
-  ) : (
-    img
   );
 }
 

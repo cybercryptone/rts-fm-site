@@ -1,7 +1,6 @@
 import { artistMetaDescription } from "@/lib/artist-meta";
 import { relatedForArtist } from "@/lib/related";
 import RelatedLinks from "@/components/RelatedLinks";
-import { getImageDims } from "@/lib/image-dims";
 import type { Metadata } from "next";
 import { Children, isValidElement } from "react";
 import Link from "next/link";
@@ -26,6 +25,8 @@ import {
 } from "@/lib/schema";
 import { ARTIST_VIDEO_META } from "@/lib/artist-video-metadata";
 import { BLOG_VIDEO_META } from "@/lib/video-metadata";
+import Picture from "@/components/Picture";
+import { getShareImage } from "@/lib/image-dims";
 
 // The meta description states the artist's current age, so re-render daily.
 export const revalidate = 86400;
@@ -52,32 +53,23 @@ export async function generateMetadata({
       url: `/artists/${slug}`,
       title: artist.title,
       description,
-      images: [artist.image || "/og-image.jpg"],
+      images: [getShareImage(artist.image || "/og-image.jpg")],
     },
     twitter: {
       card: "summary_large_image",
       title: artist.title,
       description,
-      images: [artist.image || "/og-image.jpg"],
+      images: [getShareImage(artist.image || "/og-image.jpg")],
     },
   };
 }
 
 // Same figure/figcaption-out-of-<p> hydration fix used on blog posts — see
 // src/app/blog/[slug]/page.tsx for the full rationale.
-function MdxFigureImg({ alt, ...props }: React.ComponentProps<"img">) {
-  const dims = getImageDims(typeof props.src === "string" ? props.src : undefined);
+function MdxFigureImg({ alt, src, ...props }: React.ComponentProps<"img">) {
+  if (typeof src !== "string") return null;
   return (
-    /* eslint-disable-next-line @next/next/no-img-element -- external, CC-licensed editorial images; not worth Next/Image's remote-domain allowlisting for one-off credits */
-    <img
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      width={dims?.width}
-      height={dims?.height}
-      className="h-auto w-full rounded-xl border border-line object-cover"
-      {...props}
-    />
+    <Picture {...props} src={src} alt={alt} className="h-auto w-full rounded-xl border border-line object-cover" />
   );
 }
 
@@ -309,14 +301,10 @@ export default async function ArtistPage({
           )}
           {artist.image && (
             <figure className="mt-6">
-              {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted editorial image; not worth Next/Image for one-off credits */}
-              <img
+              <Picture
                 src={artist.image}
-                alt={artist.imageAlt}
-                width={getImageDims(artist.image)?.width}
-                height={getImageDims(artist.image)?.height}
-                loading="eager"
-                fetchPriority="high"
+                alt={artist.imageAlt ?? artist.name}
+                priority
                 className="max-h-[34rem] w-full rounded-xl border border-line object-cover object-top"
               />
               {artist.imageCredit && (

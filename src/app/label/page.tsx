@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import AboutFooter from "@/components/AboutFooter";
 import { RELEASES, SITE } from "@/lib/data";
 import { breadcrumbJsonLd } from "@/lib/schema";
+import Picture from "@/components/Picture";
 
 const BANDCAMP = "https://rtsfm.bandcamp.com/";
 const title = "RTS.FM Label: Releases and Catalogue";
@@ -141,13 +142,10 @@ export default function LabelPage() {
                     rel="noopener noreferrer"
                     className="group block overflow-hidden rounded-xl border border-line bg-bg-elevated transition-colors hover:border-accent/60"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted label cover art (public/images/covers); small fixed-size tiles, not worth Next/Image */}
-                    <img
+                    <Picture
                       src={r.cover}
                       alt={`${r.cat} cover art: ${r.artist}${r.title ? `, ${r.title}` : ""}`}
-                      width={600}
-                      height={600}
-                      loading="lazy"
+                      tile
                       className="aspect-square w-full object-cover text-[0px] transition-transform duration-500 group-hover:scale-105"
                     />
                   </a>
