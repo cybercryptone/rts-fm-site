@@ -147,8 +147,8 @@ export const FESTIVALS: Festival[] = [
     ticketStatus: "open",
     ticketPrice: 99.99,
     ticketPriceCurrency: "EUR",
-    updated: "2026-12-12",
-    lastVerified: "2026-12-12",
+    updated: "2026-12-28",
+    lastVerified: "2026-12-28",
     artists: ["amelie-lens", "charlotte-de-witte", "chris-stussy", "joseph-capriati", "marco-carola", "nina-kraviz", "sara-landry", "sven-vath", "jeff-mills", "luciano", "nastia", "marek-hemmann", "steve-rachmad"],
   },
   {
@@ -762,7 +762,8 @@ export const FESTIVALS: Festival[] = [
     imageCredit: "Photo by AnaMargaridaFrazão, CC BY-SA 4.0, via Wikimedia Commons.",
     venue: "Barragem das Nascentes",
     venueAddress: "Barragem das Nascentes, Crato, Portalegre District, Alentejo, Portugal (rural lakeside site; no street address published)",
-    lastVerified: "2026-12-01",
+    updated: "2026-12-28",
+    lastVerified: "2026-12-28",
     artists: ["kalabrese", "theo-parrish"],
   },
   {
