@@ -87,7 +87,13 @@ function MdxFigureImg({ alt, src, ...props }: React.ComponentProps<"img">) {
       src={src}
       alt={alt}
       priority={isHero}
-      className="h-auto w-full rounded-xl border border-line object-cover"
+      // Cut-out product shots sit straight on the page: no frame, no upscaling,
+      // and tall ones are capped so they do not fill the screen.
+      className={
+        src.endsWith("-cutout.png")
+          ? "mx-auto h-auto max-h-[520px] w-auto max-w-full"
+          : "h-auto w-full rounded-xl border border-line object-cover"
+      }
     />
   );
 }
@@ -213,7 +219,9 @@ export default async function BlogPost({
   // image embedded in the post body (most posts now carry CC-licensed
   // photos) and fall back to the site's default OG image for posts that
   // don't have one, so the field is never empty.
-  const articleImage = getArticleImage(post) ?? `${SITE.url}/og-image.jpg`;
+  // A cut-out lead picture is transparent, so it goes out on its white card.
+  const lead = getArticleImage(post) ?? `${SITE.url}/og-image.jpg`;
+  const articleImage = lead.endsWith("-cutout.png") ? getShareImage(lead) : lead;
 
   // Entity links: the artists and festivals this article links to, exposed as
   // `mentions` so search and AI systems can tie the article to the same

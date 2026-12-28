@@ -6,6 +6,8 @@
 // SVG), a 1200x630 card for link previews and Google Discover in
 // public/images/share. The picture sits on a blurred copy of itself and is
 // never enlarged. Cards need ImageMagick (brew install imagemagick).
+// Transparent product cut-outs (*-cutout.png) that lead a page get the same
+// card on plain white, at any width.
 // Existing files are left alone, so run it after adding images:
 //   npm run optimize:images
 // Needs cwebp (brew install webp).
@@ -83,7 +85,8 @@ for (const rel of leadImages()) {
   const file = path.join(ROOT, decodeURIComponent(rel));
   const out = path.join(ROOT, "share", `${decodeURIComponent(rel).replace(/\//g, "-").replace(/\.\w+$/, "")}.jpg`);
   const svg = /\.svg$/i.test(file);
-  if (!existsSync(file) || existsSync(out) || (!svg && width(file) >= 1200)) continue;
+  const cutout = /-cutout\.png$/i.test(file);
+  if (!existsSync(file) || existsSync(out) || (!svg && !cutout && width(file) >= 1200)) continue;
   mkdirSync(path.dirname(out), { recursive: true });
   const args = [
     "(", file, "-resize", "1200x630^", "-gravity", "center", "-extent", "1200x630", "-blur", "0x24", "-modulate", "55", ")",
@@ -99,6 +102,11 @@ for (const rel of leadImages()) {
         .flatten({ background: "white" })
         .jpeg({ quality: 85 })
         .toFile(out);
+    } else if (cutout) {
+      execFileSync("magick", [
+        file, "-resize", "1120x570>", "-background", "white", "-gravity", "center", "-extent", "1200x630",
+        "-flatten", "-strip", "-quality", "85", out,
+      ]);
     } else {
       execFileSync("magick", [...args, "-strip", "-quality", "82", out]);
     }
