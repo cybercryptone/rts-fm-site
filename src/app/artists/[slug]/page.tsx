@@ -257,7 +257,10 @@ export default async function ArtistPage({
 
   const faqItems = extractFaqItems(artist.content);
 
-  const videoJsonLds = extractYouTubeEmbeds(artist.content)
+  const featured = artist.featuredVideo
+    ? [{ videoId: artist.featuredVideo.id, title: artist.featuredVideo.title }]
+    : [];
+  const videoJsonLds = [...featured, ...extractYouTubeEmbeds(artist.content)]
     .map((embed) => ({ embed, meta: ARTIST_VIDEO_META[embed.videoId] ?? BLOG_VIDEO_META[embed.videoId] }))
     .filter(({ meta }) => meta)
     .map(({ embed, meta }) => videoObjectJsonLd(embed, meta));
@@ -301,6 +304,9 @@ export default async function ArtistPage({
           <h1 className="mt-3 font-display text-3xl font-bold uppercase tracking-[-0.02em] text-fg sm:text-4xl">
             {artist.name}
           </h1>
+          {artist.featuredVideo && (
+            <YouTubeEmbed videoId={artist.featuredVideo.id} title={artist.featuredVideo.title} />
+          )}
           {artist.image && (
             <figure className="mt-6">
               {/* eslint-disable-next-line @next/next/no-img-element -- self-hosted editorial image; not worth Next/Image for one-off credits */}

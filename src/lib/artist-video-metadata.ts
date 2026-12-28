@@ -132,6 +132,12 @@ export const ARTIST_VIDEO_META: Record<string, BlogVideoMeta> = {
     duration: "PT1H35M8S",
     thumbnailUrl: "https://i.ytimg.com/vi/9oYMVzZodTo/maxresdefault.jpg",
   },
+  "1-T2NWagkuM": {
+    description: "Lola Palmer DJ set at Alkotótábor with RTS.FM Budapest, 2026.",
+    uploadDate: "2026-12-28T13:01:28Z",
+    duration: "PT3H1M35S",
+    thumbnailUrl: "https://i.ytimg.com/vi/1-T2NWagkuM/maxresdefault.jpg",
+  },
   HaUFAjLoZrA: {
     description: "Lola Palmer DJ set recorded live for RTS.FM, 06.07.2010.",
     uploadDate: "2013-07-17T11:59:43Z",

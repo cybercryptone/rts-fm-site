@@ -45,6 +45,8 @@ export type ArtistMeta = {
   image?: string;
   imageAlt?: string;
   imageCredit?: string;
+  // Optional set shown right under the name, above the portrait.
+  featuredVideo?: { id: string; title: string };
   sameAs: string[];
   relatedPosts: string[];
   facts?: ArtistFacts;
@@ -77,6 +79,7 @@ function toMeta(slug: string, data: Record<string, unknown>): ArtistMeta {
     image: data.image as string | undefined,
     imageAlt: data.imageAlt as string | undefined,
     imageCredit: data.imageCredit as string | undefined,
+    featuredVideo: data.featuredVideo as ArtistMeta["featuredVideo"],
     sameAs: (data.sameAs as string[]) ?? [],
     relatedPosts: (data.relatedPosts as string[]) ?? [],
     facts: data.facts as ArtistFacts | undefined,
